@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini server — Luna</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="wrap">
+      <h1>Mini server</h1>
+      <p>A project by Luna</p>
+    </div>
+  </header>
+
+  <!-- NAV BAR: a burger menu (☰) on phones -->
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="../index.html">Luna ✧</a>
+      <input type="checkbox" id="burger">
+      <label for="burger" class="burger-btn" aria-label="Open menu">☰</label>
+      <ul class="menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../projects/mini-server.html" class="active">Mini server</a></li>
+        <li><a href="../projects/ctf.html">Cyber / CTF</a></li>
+        <li><a href="../projects/it-society.html">IT &amp; Society</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <section>
+      <div class="card">
+        <h2>End result <span class="kao">(•̀ᴗ•́)و</span></h2>
+        <img class="result" src="../images/placeholder.png" alt="Screenshot of the finished Mini server project">
+        <p>My own Linux server, built step by step on my laptop. (Work in progress: more steps are added as I go.)</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2>Goal</h2>
+        <p>Learn how a real server is set up, reached safely over the network, and kept secure — by building one myself.</p>
+        <h2>What I did</h2>
+        <ol class="steps">
+          <li><b>Lesson 1:</b> started a Debian container with Docker and learned my way around the folders, files and permissions.</li>
+          <li><b>Lessons 2–3:</b> logged in with an SSH key, made my own user with <code>sudo</code>, and switched off root login and passwords.</li>
+          <li><b>Next:</b> my own DNS zone, a small website with Apache, HTTPS and a firewall, and nightly backups.</li>
+        </ol>
+        <h2>Why it matters</h2>
+        <p>Every company runs servers. Knowing how to set one up — and how to protect it — is the base of system administration and cyber security.</p>
+        <p class="learned"><b>What I learned:</b> how Linux is organised, why permissions matter, and why key-based logins are safer than passwords.</p>
+      </div>
+    </section>
+
+    <section>
+      <a class="btn grey" href="../index.html#projects">← Back to all projects</a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>Built with AI help — my own version is coming. <span class="kao">(｡•ᴗ•｡)</span></footer>
+
+</body>
+</html>

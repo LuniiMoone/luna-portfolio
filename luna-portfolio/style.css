@@ -1,0 +1,150 @@
+/* ============================================
+   Luna's portfolio — shared style for every page
+   ============================================ */
+
+/* 1. COLOURS: change them here, used everywhere */
+:root {
+  --bg: #fff5f8;          /* very light pink page background */
+  --card: #ffffff;        /* cards */
+  --pink: #f4a7c4;        /* soft pink */
+  --pink-soft: #fde4ee;   /* pale pink fills */
+  --pink-dark: #c2457a;   /* darker pink accents, headings, buttons */
+  --grey-dark: #2f2c33;   /* dark grey: text, nav bar */
+  --grey: #6b6670;        /* softer grey text */
+}
+
+/* 2. BASICS */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--grey-dark);
+  line-height: 1.6;
+}
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { line-height: 1.25; }
+h2 { color: var(--pink-dark); }
+a { color: var(--pink-dark); }
+.kao { color: var(--pink-dark); font-weight: 400; white-space: nowrap; }
+
+/* 3. HEADER */
+header {
+  background: linear-gradient(135deg, var(--pink-soft), var(--pink));
+  padding: 56px 0 36px;
+  text-align: center;
+}
+header h1 { margin: 0; font-size: 2.3rem; color: var(--grey-dark); }
+header p { margin: 8px 0 0; color: var(--grey-dark); opacity: .8; }
+
+/* 4. NAV BAR (+ burger menu on small screens) */
+nav {
+  background: var(--grey-dark);
+  position: sticky;            /* stays at the top while you scroll */
+  top: 0;
+  z-index: 10;
+}
+nav .wrap { display: flex; align-items: center; justify-content: center; gap: 24px; }
+.brand { color: var(--pink); font-weight: 700; text-decoration: none; padding: 14px 0; }
+.menu { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.menu a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 12px;
+  border-bottom: 3px solid transparent;
+}
+.menu a:hover, .menu a.active { border-bottom-color: var(--pink); color: var(--pink); }
+#burger, .burger-btn { display: none; }      /* hidden on big screens */
+
+@media (max-width: 700px) {
+  nav .wrap { justify-content: space-between; }   /* name left, ☰ right */
+  .burger-btn {
+    display: block;
+    color: #fff;
+    font-size: 1.6rem;
+    cursor: pointer;
+    padding: 8px 4px;
+  }
+  .menu {
+    display: none;                 /* closed by default */
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    background: var(--grey-dark);
+    padding: 0 20px 12px;
+  }
+  #burger:checked ~ .menu { display: flex; }   /* open when the ☰ is ticked */
+}
+
+/* 5. SECTIONS + CARDS */
+section { padding: 36px 0 8px; }
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 6px 20px rgba(194, 69, 122, 0.12);
+}
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+.project-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+.project-card:hover { transform: translateY(-3px); transition: transform .2s; }
+.project-card img, .result {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--pink-soft);
+  display: block;
+  margin: 10px 0;
+}
+.more { margin-top: auto; color: var(--pink-dark); font-weight: 700; }
+.learned {
+  background: var(--pink-soft);
+  border-left: 4px solid var(--pink-dark);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+/* 6. SKILL TAGS */
+.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.tag {
+  background: var(--pink-soft);
+  border: 2px solid var(--pink-dark);
+  color: var(--pink-dark);
+  border-radius: 99px;
+  padding: 4px 14px;
+  font-weight: 600;
+}
+
+/* 7. BUTTONS */
+.links { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  background: var(--pink-dark);
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 99px;
+  font-weight: 600;
+}
+.btn.grey { background: var(--grey-dark); }
+.btn.soft { background: var(--pink); color: var(--grey-dark); }
+
+/* 8. PROJECT PAGES */
+.steps { padding-left: 20px; }
+.steps li { margin: 6px 0; }
+code {
+  background: var(--pink-soft);
+  color: var(--grey-dark);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: .9em;
+}
+.level { border-top: 1px dashed var(--pink); padding-top: 12px; margin-top: 12px; }
+.level:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+
+/* 9. FOOTER */
+footer { text-align: center; color: var(--grey); font-size: .9rem; padding: 40px 0; }

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luna — Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="wrap">
+      <h1>Hi, I'm Luna</h1>
+      <p>Applied Computer Science student · UCLL, Leuven</p>
+    </div>
+  </header>
+
+  <!-- NAV BAR: a burger menu (☰) on phones -->
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="index.html">Luna ✧</a>
+      <input type="checkbox" id="burger">
+      <label for="burger" class="burger-btn" aria-label="Open menu">☰</label>
+      <ul class="menu">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="projects/mini-server.html">Mini server</a></li>
+        <li><a href="projects/ctf.html">Cyber / CTF</a></li>
+        <li><a href="projects/it-society.html">IT &amp; Society</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2>About me <span class="kao">(｡•ᴗ•｡)</span></h2>
+      <div class="card">
+        <p>I'm an international student from England, studying Applied Computer Science at UCLL in Leuven, Belgium.
+          I love working with servers and cyber security, and I'm especially interested in where
+          technology meets biology and health science. This site shows what I'm building and learning.</p>
+      </div>
+    </section>
+
+    <!-- PROJECTS: each card links to its own page -->
+    <section id="projects">
+      <h2>Projects <span class="kao">✧</span></h2>
+      <div class="projects">
+
+        <a class="card project-card" href="projects/mini-server.html">
+          <h3>Mini server</h3>
+          <p>Building my own Linux server step by step: a container, SSH keys, DNS and a small website.</p>
+          <img src="images/placeholder.png" alt="Screenshot of the finished mini server">
+          <span class="more">See the project →</span>
+        </a>
+
+        <a class="card project-card" href="projects/ctf.html">
+          <h3>Cyber / CTF</h3>
+          <p>OverTheWire Bandit levels 0–4, with a short "what I did + why" for each level.</p>
+          <img src="images/placeholder.png" alt="Screenshot of a solved Bandit level">
+          <span class="more">See the project →</span>
+        </a>
+
+        <a class="card project-card" href="projects/it-society.html">
+          <h3>IT &amp; Society</h3>
+          <p>What I learned about ethics frameworks, different roles and privacy in technology.</p>
+          <img src="images/placeholder.png" alt="IT and Society overview">
+          <span class="more">See the project →</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>Skills <span class="kao">(•̀ᴗ•́)و</span></h2>
+      <div class="tags">
+        <span class="tag">Linux</span>
+        <span class="tag">SSH</span>
+        <span class="tag">Git</span>
+        <span class="tag">SQL</span>
+        <span class="tag">HTML</span>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact <span class="kao">(＾▽＾)/</span></h2>
+      <div class="links">
+        <a class="btn grey" href="https://github.com/LuniiMoone">GitHub</a>
+        <a class="btn" href="#">LinkedIn</a>
+        <a class="btn soft" href="#">My caard</a>   <!-- put your caard link here -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>Built with AI help — my own version is coming. <span class="kao">(｡•ᴗ•｡)</span></footer>
+
+</body>
+</html>

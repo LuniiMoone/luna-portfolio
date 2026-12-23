@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber / CTF — Luna</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="wrap">
+      <h1>Cyber / CTF</h1>
+      <p>A project by Luna</p>
+    </div>
+  </header>
+
+  <!-- NAV BAR: a burger menu (☰) on phones -->
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="../index.html">Luna ✧</a>
+      <input type="checkbox" id="burger">
+      <label for="burger" class="burger-btn" aria-label="Open menu">☰</label>
+      <ul class="menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../projects/mini-server.html">Mini server</a></li>
+        <li><a href="../projects/ctf.html" class="active">Cyber / CTF</a></li>
+        <li><a href="../projects/it-society.html">IT &amp; Society</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <section>
+      <div class="card">
+        <h2>End result <span class="kao">( •̀ ω •́ )✧</span></h2>
+        <img class="result" src="../images/placeholder.png" alt="Screenshot of the finished Cyber / CTF project">
+        <p>OverTheWire Bandit levels 0 → 4 completed, with notes on how each level works.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2>Goal</h2>
+        <p>Practise the Linux skills and careful thinking used in cyber security, in a legal practice environment made for learning.</p>
+        <h2>What I did</h2>
+        <p>I logged in to the Bandit game server over SSH and solved each level with Linux commands, writing a short "what I did + why" after every level.</p>
+        <h2>Why it matters</h2>
+        <p>Capture-the-flag games train you to spot weaknesses the way an attacker would, so you can defend against them — always with permission.</p>
+        <p class="learned"><b>What I learned:</b> Linux navigation, reading tricky file names, hidden files, and that "hidden" is not the same as "protected".</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2>Level by level <span class="kao">( •̀ ω •́ )✧</span></h2>
+        <div class="level"><h3>Level 0: log in</h3><p><b>What:</b> <code>ssh -p 2220 bandit0@bandit.labs.overthewire.org</code><br><b>Why:</b> SSH is a secure remote login; <code>-p</code> sets the port and <code>user@host</code> says who and where.</p></div>
+        <div class="level"><h3>Level 0 → 1: readme</h3><p><b>What:</b> <code>ls</code>, then <code>cat readme</code><br><b>Why:</b> list the files first, then print the one that holds the next password.</p></div>
+        <div class="level"><h3>Level 1 → 2: a file called "-"</h3><p><b>What:</b> <code>cat ./-</code><br><b>Why:</b> a lone <code>-</code> means "read from the keyboard", so <code>./</code> turns it into a real file path.</p></div>
+        <div class="level"><h3>Level 2 → 3: spaces in the name</h3><p><b>What:</b> quotes around the name, plus <code>./</code> or <code>--</code><br><b>Why:</b> the shell splits on spaces, and a name starting with dashes looks like an option.</p></div>
+        <div class="level"><h3>Level 3 → 4: hidden file</h3><p><b>What:</b> <code>cd inhere</code>, <code>ls -la</code>, then <code>cat</code> the hidden file<br><b>Why:</b> names starting with a dot are hidden; <code>-a</code> shows all files. Hidden is not the same as secure.</p></div>
+        <p style="color:var(--grey);font-size:.9rem;margin-top:14px">Passwords are left out on purpose: OverTheWire asks players not to share solutions.</p>
+      </div>
+    </section>
+
+    <section>
+      <a class="btn grey" href="../index.html#projects">← Back to all projects</a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>Built with AI help — my own version is coming. <span class="kao">(｡•ᴗ•｡)</span></footer>
+
+</body>
+</html>
