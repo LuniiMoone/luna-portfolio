@@ -55,6 +55,42 @@
       </div>
     </section>
 
+    <!-- BANDIT CTF PROJECT: my own walkthrough -->
+    <section id="bandit">
+      <div class="card">
+        <h2>Bandit CTF project</h2>
+        <h3>Part 1: flags 0–4</h3>
+
+        <div class="level">
+          <h4>🚩 Level 0: logging in</h4>
+          <p>so i did <code>ssh</code> which is secure shell and then i connected to the port that hosts that connection <code>bandit0@...</code> is the username i then said yes to the fingerprint so my computer knows the connection as a known host and then i log in using the password which is hidden.</p>
+        </div>
+
+        <div class="level">
+          <h4>🚩 Level 0 → 1: reading the readme</h4>
+          <p>i printed the working directory with <code>pwd</code> which then confirmed i was in the home under bandit0 once i checked i was in the right directory i used <code>ls -la</code> which shows all files even those that are hidden. it shows readme, then i used <code>cat</code> to read the readme file which then gave me the password.</p>
+          <p>with the password i can get to the next level by repeating the login but changing the name from bandit0 to bandit1</p>
+        </div>
+
+        <div class="level">
+          <h4>🚩 Level 1 → 2: the file called -</h4>
+          <p>then i did the same as before <code>pwd</code> followed by <code>ls -la</code> to look for the file called <code>-</code> after i used to <code>cat</code> to read the file but you can just do <code>cat -</code> as standin so you have to do <code>cat ./-</code> which means read this path and then this file this <code>./</code> means folder or path which then revealed the password</p>
+        </div>
+
+        <div class="level">
+          <h4>🚩 Level 2 → 3: spaces in the filename</h4>
+          <p>i then repeated the same process again <code>pwd</code> then <code>ls -la</code> then this time i used <code>cat ./"--spaces in this filename--"</code></p>
+          <p>to break this down its <code>cat</code> to read the file <code>./</code> means the current directory and the it starts with <code>./</code> so cat cant mistake the file for something else and then because the filename has spaces you need <code>" "</code> quotes around the file name to keep the whole name together.</p>
+        </div>
+
+        <div class="level">
+          <h4>🚩 Level 3 → 4: the hidden file</h4>
+          <p>then repeating this again but when i do <code>cat</code> this time i did <code>ls -la</code> to show the hidden file inhere which to then read the file i have to do <code>cat ./</code> then press tab which then autocompleted and read the file, then i managed to get the password and sign into bandit 4</p>
+          <p><code>-a</code> shows the hidden files and shows the files starting which a <code>.</code> so <code>cat./.</code> tab will autocomplete and read the current file.</p>
+        </div>
+      </div>
+    </section>
+
     <section>
       <div class="card">
         <h2>Level by level <span class="kao">( •̀ ω •́ )✧</span></h2>
