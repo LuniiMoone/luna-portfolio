@@ -59,6 +59,122 @@
       </div>
     </section>
 
+    <!-- MINI SERVER 1/7 -->
+    <section id="server-1">
+      <div class="card">
+        <h2>Mini server 1/7: your own Linux box</h2>
+
+        <div class="level">
+          <h4>Image vs container</h4>
+          <p>An image is a blueprint, and a container is a live image which also runs a process.</p>
+          <h4>Why working as root all the time is dangerous</h4>
+          <p>Because root is the highest privilege, as it's basically like the admin. So one wrong accidental command could mess up the whole server. Nothing stops the highest privilege from entering a command, even if it could mean deleted system files etc.</p>
+          <a href="../images/mini-server/203102.png"><img class="shot" src="../images/mini-server/203102.png" alt="Starting a Debian 12 container with docker run and checking the user with whoami" loading="lazy"></a>
+        </div>
+
+        <div class="level">
+          <h3>Part 2: Find your way around</h3>
+          <h4>Where to find configs and logs</h4>
+          <p>Conf files are found in <code>/etc</code> and logs are found in <code>/var/log</code>.</p>
+          <h4>Absolute vs relative path</h4>
+          <p>An absolute path is the whole path starting from the root or <code>/</code>, such as <code>/home/luna/notes</code>, whereas a relative path starts from the current folder, not from <code>/</code>, such as <code>./log</code>.</p>
+          <a href="../images/mini-server/204930.png"><img class="shot" src="../images/mini-server/204930.png" alt="Listing the folders in /, the configs in /etc and the logs in /var/log" loading="lazy"></a>
+          <p>Then i decided to install nano and try out using the text editor and practising different commands that you can use on files, such as <code>rm</code>: remove, <code>mv</code>: move, <code>cp</code>: copy and more...</p>
+          <a href="../images/mini-server/205431.png"><img class="shot" src="../images/mini-server/205431.png" alt="Installing nano, then creating, copying, renaming and removing files" loading="lazy"></a>
+        </div>
+
+        <div class="level">
+          <h3>Part 4: Permissions</h3>
+          <h4>Reading <code>-rw-r--r--</code></h4>
+          <p>The owner can read and write, and then the group and everyone just have read permissions. Execute has not been assigned.</p>
+          <h4>Why secret files get 600 and not 644</h4>
+          <p>600 means that the owner gets read and write, but no one else can see the file, as they cannot read, write or execute. Secret files shouldn't be readable. With 644 you would then give read perms to both group and everyone. As it's read, write, execute, 644 means read + write, read, read. The left perm is the owner, then group, then everyone.</p>
+          <a href="../images/mini-server/210044.png"><img class="shot" src="../images/mini-server/210044.png" alt="Changing hello.txt from -rw-r--r-- to -rw------- with chmod 600" loading="lazy"></a>
+        </div>
+
+        <div class="level">
+          <h3>Part 5: How configs are organised</h3>
+          <h4>Why a small file in a .d folder is better than editing the big main config file</h4>
+          <p>There is less chance of messing up the config files and having a major issue. It's safer to add or change a small file, or undo a change, than to find and edit it in the main file.</p>
+          <a href="../images/mini-server/210416.png"><img class="shot" src="../images/mini-server/210416.png" alt="Listing the .d folders in /etc and the small files in apt.conf.d" loading="lazy"></a>
+        </div>
+
+        <div class="level">
+          <h3>Part 6: Leave and come back</h3>
+          <h4>Why SASM labs use "service ssh start" instead of "systemctl start ssh"</h4>
+          <p>Because they are not a fully fledged server. They don't have systemd running for the command <code>systemctl</code> to talk to. They don't have a full system; instead they have a container that can run processes, so it uses service, which starts the daemon directly. <code>service ssh start</code> will begin the SSH process.</p>
+          <a href="../images/mini-server/211111.png"><img class="shot" src="../images/mini-server/211111.png" alt="Leaving the container, starting it again with docker start and finding hello.txt still there" loading="lazy"></a>
+        </div>
+
+        <div class="level">
+          <h3>Part 7: Processes + services</h3>
+          <h4>What a process is, and what a PID is</h4>
+          <p>A process is a program that runs either in the foreground or the background, and a PID is a process ID: a unique identifier, which is a number.</p>
+          <h4>What a daemon (service) is, and why systemctl doesn't work in this container</h4>
+          <p>A daemon is a service which runs in the background as a process. In a container, <code>systemctl</code> doesn't work as there is no systemd in a container; that's something in a full server.</p>
+          <a href="../images/mini-server/211644.png"><img class="shot" src="../images/mini-server/211644.png" alt="Installing procps and viewing processes with ps aux and top" loading="lazy"></a>
+          <a href="../images/mini-server/211654.png"><img class="shot" src="../images/mini-server/211654.png" alt="Filtering processes with grep, and systemctl giving command not found" loading="lazy"></a>
+          <p>now i have closed my server - then opened it again - then opened it in a seperate powershell to show logging into a already up server with exec.</p>
+          <p>Then i created a yml folder out of my container on my desktop</p>
+          <a href="../images/mini-server/212414.png"><img class="shot" src="../images/mini-server/212414.png" alt="docker exec failing on a stopped container, then docker start bringing it back up" loading="lazy"></a>
+          <a href="../images/mini-server/212425.png"><img class="shot" src="../images/mini-server/212425.png" alt="Logging in with docker exec from a second PowerShell, then creating the sasm-m1 folder" loading="lazy"></a>
+          <a href="../images/mini-server/212434.png"><img class="shot" src="../images/mini-server/212434.png" alt="The first draft of docker-compose.yml in Notepad" loading="lazy"></a>
+        </div>
+
+        <div class="level">
+          <h3>Part 8: Images, volumes + compose</h3>
+          <h4>Image vs container</h4>
+          <p>An image is a blueprint, a base snapshot. A container is a live image and has running processes.</p>
+          <h4>docker run vs docker exec</h4>
+          <p><code>docker run</code> will create a new container and start it from an image, whereas <code>docker exec</code> logs into an already running container.</p>
+          <h4>Services, image, ports and volumes in a docker-compose.yml</h4>
+          <p>Services are the containers that I set up in the file. Each one has its own name (mine is "server") and its own settings underneath it. The image is the blueprint, the base snapshot that the container is made from. The command tells the container what to run when it starts. Volumes keep the data stored: they link a folder on my laptop to a folder inside the container (<code>./config:/etc/app</code>), so the data survives even when the container is removed. There is also a port mapping, written as laptop:container (for example <code>8080:80</code>), so that I can reach the container from my laptop.</p>
+          <h4>Why changes disappear after docker compose down -v</h4>
+          <p><code>docker compose down</code> stops the server and removes the container (and the network compose made for it). Then <code>-v</code> is for the volumes: the named volumes that Docker manages are also removed. The only parts that remain are those that are mounted onto the host files, like <code>./config</code>, because that folder lives on my laptop and not inside Docker. Changes made inside the container itself, or in named volumes, are therefore deleted as well when the container and volumes are removed. Changes saved in the mounted folder survive.</p>
+          <a href="../images/mini-server/215905.png"><img class="shot" src="../images/mini-server/215905.png" alt="Fixing two yaml errors, then running docker compose up and docker compose down -v" loading="lazy"></a>
+        </div>
+
+        <div class="level">
+          <p>I made a Docker container, an isolated lab linux box to practise in, and also logged in on a separate command line with <code>docker exec</code> to show that you can log into an existing server.</p>
+          <p>I checked all of the processes after installing nano and procps. I found the configs in the <code>/etc</code> folder and the logs in <code>/var/log</code>; logs are where I will have to start repairs in an exam. I saw that many configs are split into small drop-in files in <code>*.d</code> folders, which is safer than editing the big main file and easier to undo.</p>
+          <p><code>chmod</code> is used to change the read, write and execute permissions of files: <code>chmod 600</code> means only the owner can read and write it, which keeps a file secret, like an SSH key. I changed the permissions of a file I created.</p>
+          <p>A container has no systemd, services are started with the <code>service</code> command instead of <code>systemctl</code>. I also created a docker-compose.yml with the settings the server needed, like the image (<code>debian:bookworm</code>), the command and a volume, and finally removed the container and its volumes with <code>docker compose down -v</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINI SERVER 2/7 -->
+    <section id="server-2">
+      <div class="card">
+        <h2>Mini server 2/7</h2>
+
+        <div class="level">
+          <p>The private key must stay on my laptop and never be exposed to the network or the server. If I generated the key on the server, I would have to copy the private key back over the network to my laptop, and it could be stolen on the way. So I make the key pair on the laptop and only send the public key to the server.</p>
+          <a href="../images/mini-server/223920.png"><img class="shot" src="../images/mini-server/223920.png" alt="The key pair on my laptop: lunaserver (private) and lunaserver.pub (public)" loading="lazy"></a>
+        </div>
+
+        <div class="level">
+          <h3>Part 2: Create your own user on the server</h3>
+          <h4>Where the password is stored, and in what form</h4>
+          <p>It's stored on the server in the <code>/etc/shadow</code> file, and it's in the form of a hash, never in plaintext. It's also salted, so if there is another password that is the same, the hash will not be.</p>
+          <h4>Reading the /etc/passwd line</h4>
+          <p><code>luna:x:1000:1000::/home/luna:/bin/bash</code></p>
+          <p>luna is the user. x means the password is stored as a hash in <code>/etc/shadow</code>. 1000 is the user ID, and 1000 is the group ID. Then there's an empty comment field, then the home directory made by <code>-m</code>, which is <code>/home/luna</code>, followed by the shell location, <code>/bin/bash</code>.</p>
+          <a href="../images/mini-server/225955.png"><img class="shot" src="../images/mini-server/225955.png" alt="Installing and starting the SSH server, then creating the user luna and setting a password" loading="lazy"></a>
+        </div>
+
+        <div class="level">
+          <h3>Part 3: Give your user sudo</h3>
+          <h4>What goes wrong if you type usermod -G sudo U without -a?</h4>
+          <p><code>-aG</code> adds sudo to the list of groups, whereas with <code>-G</code> the groups are replaced and only sudo remains, meaning loss of access to all other groups.</p>
+          <a href="../images/mini-server/230540.png"><img class="shot" src="../images/mini-server/230540.png" alt="Adding luna to the sudo group, checking it with id, and installing sudo" loading="lazy"></a>
+          <p>If <code>authorized_keys</code> is group-writable, sshd refuses to use the key, because someone else could add their own key and log in as me. The key login fails and the reason is written in <code>/var/log/auth.log</code>. That's why the file must be 600 and the <code>.ssh</code> folder 700.</p>
+          <p>I work as my own user and only use sudo when I need admin rights. That way I can't break the system by accident, every sudo is logged with my name, and root login can be switched off so attackers have to guess the username too.</p>
+          <a href="../images/mini-server/231745.png"><img class="shot" src="../images/mini-server/231745.png" alt="Checking the .ssh permissions, then logging in with the SSH key and running sudo whoami" loading="lazy"></a>
+        </div>
+      </div>
+    </section>
+
     <section>
       <a class="btn grey" href="../index.html#projects">← Back to all projects</a>
     </section>

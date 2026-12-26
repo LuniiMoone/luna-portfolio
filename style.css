@@ -146,5 +146,7 @@ code {
 .level { border-top: 1px dashed var(--pink); padding-top: 12px; margin-top: 12px; }
 .level:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
 
+.shot { display: block; max-width: 100%; height: auto; border-radius: 14px; margin: 14px 0; }   /* screenshots: never cropped */
+
 /* 9. FOOTER */
 footer { text-align: center; color: var(--grey); font-size: .9rem; padding: 40px 0; }
